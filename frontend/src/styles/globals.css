@@ -1,0 +1,142 @@
+/* ============================================
+   ESTILOS GLOBAIS - PICOTES PERSONALIZADOS
+   ============================================
+   Tailwind + estilos customizados da marca
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- VARIÁVEIS CSS (tema da marca) ---- */
+:root {
+  --color-primary: #f43f5e;
+  --color-primary-light: #fda4af;
+  --color-primary-dark: #be123c;
+  --color-accent: #ec4899;
+  --color-bg: #fff5f7;
+  --color-surface: #ffffff;
+  --color-text: #1e1e2e;
+  --color-text-muted: #64748b;
+  --shadow-soft: 0 4px 24px rgba(244, 63, 94, 0.12);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --border-radius: 16px;
+}
+
+.dark {
+  --color-bg: #0f0a0d;
+  --color-surface: #1a0f14;
+  --color-text: #fdf2f8;
+  --color-text-muted: #94a3b8;
+  --shadow-soft: 0 4px 24px rgba(244, 63, 94, 0.2);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- BASE ---- */
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- SCROLLBAR CUSTOMIZADA ---- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+/* ---- SELEÇÃO DE TEXTO ---- */
+::selection {
+  background: rgba(244, 63, 94, 0.2);
+  color: var(--color-primary-dark);
+}
+
+/* ---- UTILITÁRIOS CUSTOMIZADOS ---- */
+@layer utilities {
+  /* Texto gradiente rosa */
+  .text-gradient {
+    background: linear-gradient(135deg, #f43f5e, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card com efeito glassmorphism */
+  .card-glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(244, 63, 94, 0.15);
+    box-shadow: var(--shadow-card);
+  }
+  .dark .card-glass {
+    background: rgba(26, 15, 20, 0.8);
+    border-color: rgba(244, 63, 94, 0.2);
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    background: linear-gradient(90deg, #fce7f3 25%, #fda4af 50%, #fce7f3 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+  .dark .skeleton {
+    background: linear-gradient(90deg, #1a0f14 25%, #2d1520 50%, #1a0f14 75%);
+    background-size: 200% 100%;
+  }
+
+  /* Botão primário */
+  .btn-primary {
+    @apply bg-rose-500 hover:bg-rose-600 text-white font-medium px-6 py-3 rounded-xl
+           transition-all duration-200 active:scale-95 shadow-sm hover:shadow-md
+           focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2;
+  }
+
+  /* Botão secundário */
+  .btn-secondary {
+    @apply bg-rose-50 hover:bg-rose-100 text-rose-600 font-medium px-6 py-3 rounded-xl
+           transition-all duration-200 active:scale-95 border border-rose-200
+           dark:bg-rose-900/20 dark:hover:bg-rose-900/30 dark:text-rose-300 dark:border-rose-800;
+  }
+
+  /* Input padrão */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-rose-200 bg-white text-gray-800
+           focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-transparent
+           transition-all duration-200 placeholder:text-gray-400
+           dark:bg-gray-900 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500;
+  }
+}
+
+/* ---- ANIMAÇÕES ---- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+.animate-slide-up { animation: slideUp 0.4s ease-out; }

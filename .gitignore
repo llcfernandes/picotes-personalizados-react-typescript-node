@@ -1,0 +1,28 @@
+# Dependências
+node_modules/
+*/node_modules/
+
+# Banco de dados (NUNCA commitar em produção)
+*.sqlite
+*.sqlite3
+
+# Variáveis de ambiente (NUNCA commitar)
+.env
+*/.env
+
+# Build do React
+frontend/dist/
+frontend/build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
